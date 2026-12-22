@@ -1,0 +1,24 @@
+name: Build PSP ISO
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile and package
+        run: |
+          docker run --rm -v "$PWD":/src -w /src pspdev/pspdev sh -ec '
+            apk add --no-cache make xorriso
+            make
+            mkdir -p iso/PSP_GAME/SYSDIR
+            cp bloodline.prx iso/PSP_GAME/SYSDIR/EBOOT.BIN
+            cp bloodline.prx iso/PSP_GAME/SYSDIR/BOOT.BIN
+            mksfoex -s CATEGORY=UG -s DISC_ID=ULUS99999 -s DISC_VERSION=1.00 -s PSP_SYSTEM_VER=6.60 -d BOOTABLE=1 -d REGION=32768 "BLOODLINE BREAKPOINT" iso/PSP_GAME/PARAM.SFO
+            xorriso -as mkisofs -iso-level 4 -V BLOODLINE -o BLOODLINE_BREAKPOINT.ISO iso
+          '
+      - uses: actions/upload-artifact@v4
+        with:
+          name: bloodline-build
+          path: |
+            BLOODLINE_BREAKPOINT.ISO
+            EBOOT.PBP
