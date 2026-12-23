@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BLOODLINE: BREAKPOINT – PSP Homebrew Fighting Game</title>
+<style>
+body{margin:0;background:#120a1c;color:#eee;font:16px/1.6 system-ui,sans-serif}
+header,section,footer{max-width:760px;margin:auto;padding:24px 16px}
+header{text-align:center}
+img{max-width:100%;border-radius:12px}
+h1{font-size:2.2rem;line-height:1.1;margin:16px 0 4px}
+h1 span,h2{color:#ff4658}
+h2{border-bottom:2px solid #ff4658;padding-bottom:4px}
+.btn{display:inline-block;background:#ffc83c;color:#160c20;font-weight:800;padding:14px 28px;border-radius:40px;text-decoration:none;margin:12px}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.card{background:#1f1330;border-left:5px solid var(--c);border-radius:8px;padding:12px}
+.card h3{margin:0}
+summary{cursor:pointer;color:#ffc83c}
+footer{text-align:center;color:#a99cbb;font-size:.9rem}
+</style>
+</head>
+<body>
+<header>
+<img src="PIC1.PNG" alt="Bloodline Breakpoint title art" onerror="this.remove()">
+<h1>BLOODLINE: <span>BREAKPOINT</span></h1>
+<p>A free homebrew fighting game for PSP and PPSSPP with 12 original fighters.</p>
+<a class="btn" href="bloodline-breakpoint.zip" download>⬇ DOWNLOAD GAME</a>
+<p>ZIP file with the game ISO and EBOOT.PBP</p>
+</header>
+
+<section>
+<h2>How to install</h2>
+<p><b>PPSSPP:</b> Download and extract the ZIP, then open <b>BLOODLINE_BREAKPOINT.ISO</b> in PPSSPP.</p>
+<p><b>Real PSP:</b> You need custom firmware. Copy the ISO into the <b>ISO</b> folder on your memory stick. The game has not been tested on a real PSP yet.</p>
+
+<h2>How it works</h2>
+<p>Lower your opponent’s health before the timer ends. Landing and taking hits fills your pink meter. When it is full, unleash your ultimate.</p>
+<ul>
+<li>□ light punch, △ heavy punch, ✕ kick, ○ special</li>
+<li><b>L + ○</b> ultimate (full meter)</li>
+<li>□ + △ throw, Down + ✕ sweep</li>
+<li>R guard (press just before a hit for a perfect block)</li>
+<li>D-pad or stick to move, Up jump, Down crouch, tap twice to dash</li>
+<li>START pause, SELECT taunt, pause then SELECT for the menu</li>
+<li>In menus: ✕ confirms and ○ goes back</li>
+</ul>
+
+<h2>Game modes</h2>
+<ul>
+<li><b>Story:</b> five chapters for every fighter.</li>
+<li><b>Versus:</b> fight a CPU opponent you choose, or press △ on the opponent screen to watch CPU vs CPU.</li>
+<li><b>Arcade:</b> 11 fights, a final boss, a score and a rank.</li>
+<li><b>Survival:</b> keep winning while your health carries over.</li>
+<li><b>Training:</b> practise with a full meter and a damage display.</li>
+<li><b>Settings:</b> difficulty, rounds, timer, camera shake and combo counter.</li>
+</ul>
+</section>
+
+<section>
+<h2>Story: The Fracture</h2>
+<p>A mysterious energy called <b>the Fracture</b> has appeared around the world. An organization called <b>the Meridian</b> invites gifted fighters to a tournament and promises answers. But the tournament has a hidden purpose, and every path leads to the Abyss.</p>
+<p>Chapters: The Invitation → The Rival → The Meridian → The Fracture → The Abyss. The final boss is Malrek. If you play as Malrek, you face Master Orion.</p>
+
+<h2>The 12 fighters</h2>
+<div class="grid" id="roster"></div>
+</section>
+
+<section>
+<h2>Credits</h2>
+<p><b>Original concept:</b> MyBoyArkin<br><b>Programming and animation:</b> Claude AI<br><b>Characters and story:</b> MyBoyArkin and Claude<br><b>Built with:</b> PSPSDK</p>
+<h2>Good to know</h2>
+<p>This is an early version. It has no music or sound yet, fighters are drawn with code, and two-player is not available.</p>
+</section>
+<footer>Thank you for playing. Unofficial homebrew, not affiliated with Sony.</footer>
+
+<script>
+const F=[
+['Kairo Vance','The Street King','#e12d37','Redline Rush','Zero Limit','I fight to protect my street','Kairo goes home a protector'],
+['Ayame Kuro','The Shadow Dancer','#a050e6','Phantom Step','Midnight Execution','The shadows remember something','Ayame uncovers her past'],
+['Dante Cross','The Iron Hurricane','#5ae1c8','Cyclone Break','Storm Breaker','My gym needs the prize','Dante reopens his gym'],
+['Renji Akuma','The Crimson Flame','#ff5a28','Flame Fist','Crimson Cataclysm','I will prove I am the strongest','Renji learns pride has a price'],
+['Mira Solene','The Sky Dancer','#46d764','Flash Kick','Celestial Impact','A world tournament sounds fun','Mira becomes the sky champion'],
+['Brutus Kade','The Mountain','#c8a05a','Ground Crusher','Earthquake Titan','I owe a debt of honor','Brutus pays his debt'],
+['Zero Kane','The Cyber Phantom','#28e6ff','Plasma Shot','Overload Protocol','Meridian built this suit','Zero deletes the Meridian files'],
+['Sora Hayate','The Silent Lotus','#4696eb','Tidal Palm','Ocean’s Wrath','The water feels troubled','Sora restores the balance'],
+['Elias Rook','The Heavy Hitter','#329646','Sonic Jab','Final Bell','My friend went missing here','Elias brings his friend home'],
+['Vesper Nox','The Illusionist','#f5c332','Mirage Strike','Thousand Faces','Secrets sell for a lot','Vesper vanishes with the truth'],
+['Master Orion','The Ancient Dragon','#3c7deb','Dragon Palm','Heaven’s Dragon','I sealed the Abyss once before','Orion passes on the dragon'],
+['Malrek','The Abyssal King','#d71437','Void Breaker','End of Everything','The Abyss belongs to me','Malrek claims the Fracture']];
+document.getElementById('roster').innerHTML=F.map(f=>`<div class="card" style="--c:${f[2]}"><h3>${f[0]}</h3><i>${f[1]}</i><p>Special: ${f[3]}<br>Ultimate: ${f[4]}</p><p>“${f[5]}.”</p><details><summary>Ending (spoiler)</summary>${f[6]}.</details></div>`).join('');
+</script>
+</body>
+</html>
